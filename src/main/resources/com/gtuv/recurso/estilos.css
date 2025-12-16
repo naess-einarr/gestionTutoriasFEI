@@ -1,0 +1,557 @@
+/* Esto aplica Segoe UI a toda la aplicación de golpe */
+.root {
+    -fx-font-family: "Segoe UI";
+}
+/* Estilo base para el TextField */
+.campo-texto {
+    -fx-background-color: #f4f4f4; /* Un gris muy suave de fondo */
+    -fx-border-color: #d1d1d1;     /* Borde gris */
+    -fx-border-width: 0.5px;
+    -fx-border-radius: 4px;        /* Bordes redondeados */
+    -fx-background-radius: 4px;
+    -fx-padding: 8 12 8 12;        /* Espacio interno para el texto */
+    -fx-font-size: 13px;
+    -fx-text-fill: #333333;
+}
+
+/* Cuando el usuario hace clic en el campo (Focus) */
+.campo-texto:focused {
+    -fx-background-color: #ffffff; /* Se vuelve blanco puro */
+    -fx-border-color: #2196F3;     /* Borde azul (o verde si prefieres) */
+    -fx-effect: dropshadow(three-pass-box, rgba(33,150,243,0.3), 5, 0, 0, 0);
+}
+
+/* Estilo para la etiqueta de arriba (ej. Nombre*) */
+.label-titulo {
+    -fx-font-family: "Segoe UI";
+    -fx-font-weight: bold;
+    -fx-text-fill: #4F4F4F;
+    -fx-font-size: 13px;
+}
+
+/* Estilo para la etiqueta de abajo (ej. Estado) */
+.label-ayuda {
+    -fx-text-fill: #EB5757;
+    -fx-font-size: 12px;
+}
+
+/* --- BOTÓN VERDE (REGISTRAR) --- */
+.boton-verde {
+    -fx-background-color: #28AD56; /* Tu color base */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px; /* Un poco redondeado */
+    -fx-font-family: "Segoe UI"; /* Ya que usas esta fuente */
+    -fx-cursor: hand; /* Manita al pasar el mouse */
+}
+
+.boton-verde:hover {
+    /* Un 15% más oscuro para dar efecto de "presionar" */
+    -fx-background-color: #1f8a44; 
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 1); /* Sombra sutil */
+}
+
+/* --- BOTÓN GRIS (CANCELAR) --- */
+.boton-gris {
+    -fx-background-color: #777777; /* Tu color base */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-font-family: "Segoe UI";
+    -fx-cursor: hand;
+}
+
+.boton-gris:hover {
+    /* Un 20% más claro para resaltar sin competir */
+    -fx-background-color: #999999; 
+}
+
+/* --- COMBOBOX PLANO --- */
+.campo-combo {
+    /* 1. Definimos el fondo y borde igual que el TextField */
+    -fx-background-color: #f4f4f4; 
+    -fx-border-color: #d1d1d1;     
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-font-size: 12px;
+    -fx-font-family: "Segoe UI";
+    
+    /* 2. IMPORTANTE: Padding 0 para que los elementos internos controlen el espacio */
+    -fx-padding: 0; 
+}
+
+/* Quitamos el fondo gris del botón de la flecha para que sea transparente */
+.campo-combo .arrow-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Pintamos la flechita de gris oscuro */
+.campo-combo .arrow {
+    -fx-background-color: #757575;
+    -fx-mark-color: #757575;
+    -fx-padding: 3px; /* Tamaño de la flecha */
+}
+
+/* Ajustamos la celda donde va el texto para que tenga el mismo espacio que el TextField */
+.campo-combo .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333333;
+    -fx-padding: 8 12 8 12; /* ALINEACIÓN: Mismo padding que .campo-texto */
+}
+
+/* --- ESTADOS (Hover y Focus) --- */
+
+/* Cuando pasas el mouse por encima */
+.campo-combo:hover {
+    -fx-background-color: #eaeaea; /* Un gris un pelín más oscuro */
+    -fx-border-color: #b0b0b0;
+}
+
+/* Cuando haces clic (Focus) */
+.campo-combo:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #2196F3;
+    /* Efecto de resplandor azul opcional */
+    -fx-effect: dropshadow(three-pass-box, rgba(33,150,243,0.3), 5, 0, 0, 0);
+}
+
+/* CORRECCIÓN: Color del Prompt Text (Texto de ayuda) */
+
+/* Cuando el ComboBox NO tiene nada seleccionado (está "vacío"),
+   usamos un gris claro para que parezca un placeholder */
+.campo-combo .list-cell:empty {
+    -fx-text-fill: #999999; /* Gris claro (Placeholder) */
+}
+
+/* Aseguramos que cuando SÍ haya algo seleccionado, se vea oscuro */
+.campo-combo .list-cell:filled:selected, 
+.campo-combo .list-cell:filled {
+    -fx-text-fill: #333333; /* Gris oscuro (Texto real) */
+}
+
+/* --- CHECKBOX CORREGIDO (Estilo Plano) --- */
+
+.check-azul {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+    -fx-cursor: hand;
+    -fx-gap: 10px; /* Espacio entre la cajita y el texto */
+}
+
+/* 1. LA CAJA (BOX) */
+.check-azul .box {
+    /* FONDO: Blanco siempre */
+    -fx-background-color: white;
+    
+    /* BORDE: Gris (#757575) y de 2px de grosor para que se note bien */
+    -fx-border-color: #757575;
+    -fx-border-width: 2px;
+    
+    /* REDONDEO: Suave (3px) para que coincida con tu imagen */
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    
+    /* TAMAÑO: Padding define qué tan grande es la caja */
+    -fx-padding: 2px; 
+}
+
+/* 2. ESTADO SELECCIONADO (CHECKED) */
+.check-azul:selected .box {
+    /* El fondo y el borde se vuelven del mismo azul oscuro */
+    -fx-background-color: #092C4C;
+    -fx-border-color: #092C4C;
+}
+
+/* 3. LA PALOMITA (MARK) */
+.check-azul .mark {
+    -fx-background-color: transparent; /* Invisible si no está marcado */
+    -fx-shape: "M0,4 L3,7 L10,0 L12,2 L3,11 L-2,6 Z"; /* Forma de palomita */
+}
+
+.check-azul:selected .mark {
+    -fx-background-color: white; /* Blanca al seleccionarse */
+}
+
+/* 4. EFECTO HOVER (Al pasar el mouse) */
+.check-azul:hover .box {
+    -fx-border-color: #092C4C; /* El borde gris se pone azul para indicar "clic aquí" */
+}
+
+/* --- RADIO BUTTON CUADRADO (Estilo idéntico al Checkbox) --- */
+
+.radio-azul {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+    -fx-cursor: hand;
+    -fx-gap: 10px;
+}
+
+/* 1. LA CAJA (RADIO) - Convertimos el círculo en cuadrado */
+.radio-azul .radio {
+    -fx-background-color: white;
+    -fx-border-color: #757575;
+    -fx-border-width: 2px;
+    
+    /* AQUÍ ESTÁ EL TRUCO: Forzamos el radio pequeño para que sea cuadrado */
+    -fx-border-radius: 3px;     
+    -fx-background-radius: 3px; 
+    
+    -fx-padding: 2px; /* Mismo tamaño interno que el checkbox */
+}
+
+/* 2. ESTADO SELECCIONADO */
+.radio-azul:selected .radio {
+    -fx-background-color: #092C4C;
+    -fx-border-color: #092C4C;
+}
+
+/* 3. LA MARCA (DOT) - Cambiamos el punto por una palomita */
+.radio-azul .dot {
+    -fx-background-color: transparent; /* Invisible si no está seleccionado */
+    
+    /* Copiamos la forma (SVG path) de la palomita del checkbox */
+    -fx-shape: "M0,4 L3,7 L10,0 L12,2 L3,11 L-2,6 Z"; 
+    
+    /* IMPORTANTE: Ajuste de tamaño para que la palomita quepa bien */
+    -fx-padding: 1px; 
+    -fx-min-width: 10px;
+    -fx-min-height: 10px;
+}
+
+/* Cuando se selecciona, pintamos la palomita de blanco */
+.radio-azul:selected .dot {
+    -fx-background-color: white;
+}
+
+/* 4. HOVER (Al pasar el mouse) */
+.radio-azul:hover .radio {
+    -fx-border-color: #092C4C;
+}
+
+/* --- ESTILO DE LA TABLA (TableView) --- */
+
+/* 1. Contenedor general: Aplicar la clase 'table-view' por defecto o la 'tabla-azul' a tu TableView */
+.table-view, .tabla-azul {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-base: #f4f4f4; /* Fondo para que las esquinas se vean bien */
+}
+
+/* Ocultamos la columna extra vacía que aparece a la derecha */
+.table-view .column-header-background .filler, .tabla-azul .column-header-background .filler {
+    -fx-background-color: transparent;
+}
+
+/* 2. EL ENCABEZADO AZUL */
+/* Fondo de toda la barra de títulos */
+.table-view .column-header-background, .tabla-azul .column-header-background {
+    -fx-background-color: #104B87; /* El azul de tu prototipo */
+    -fx-background-radius: 4px 4px 0 0; /* Redondeamos solo arriba */
+}
+
+/* Cada columna individual del encabezado */
+.table-view .column-header, .tabla-azul .column-header {
+    -fx-background-color: transparent; 
+    -fx-border-color: transparent;
+    -fx-size: 45px; /* Altura del encabezado */
+}
+
+/* El texto dentro del encabezado */
+.table-view .column-header .label, .tabla-azul .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-weight: bold;
+    -fx-font-size: 15px; /* Usando 15px para la versión genérica, pero puedes ajustar si quieres que sea más pequeño como en el prototipo (13px) */
+    -fx-alignment: CENTER;
+}
+
+/* 3. LAS FILAS (CEBRA / ZEBRA STRIPING) */
+
+/* Estilo base de la celda */
+.table-cell, .tabla-azul .table-cell {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+    -fx-text-fill: #333333;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 12 8 12; /* Ajuste de padding para que coincida con los inputs */
+    -fx-border-color: transparent;
+}
+
+/* Fila impar (blanca) */
+.table-row-cell:odd, .tabla-azul .table-row-cell:odd {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+}
+
+/* Fila par (gris muy suave, como tus inputs) */
+.table-row-cell:even, .tabla-azul .table-row-cell:even {
+    -fx-background-color: #f4f4f4; 
+    -fx-background-insets: 0;
+}
+
+/* 4. ESTADOS INTERACTIVOS */
+
+/* Cuando pasas el mouse por encima de una fila (Hover) */
+.table-row-cell:hover, .tabla-azul .table-row-cell:hover {
+    -fx-background-color: #e0e0e0; /* Gris un poco más oscuro */
+}
+
+/* Cuando seleccionas una fila (Selected) */
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected, 
+.table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
+.tabla-azul .table-row-cell:filled:selected,
+.tabla-azul .table-row-cell:filled:selected:hover {
+    -fx-background-color: #D6EAF8; /* Azul pálido selección */
+    -fx-table-cell-border-color: transparent;
+}
+
+/* Corrección para el texto al seleccionar (evita que el texto de la celda se ponga blanco) */
+.tabla-azul .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #104B87; /* Texto azul oscuro al seleccionar */
+}
+
+/* --- BOTÓN AZUL (REGISTRAR) --- */
+.boton-azul {
+    -fx-background-color: #18529D; /* Tu color base */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px; /* Un poco redondeado */
+    -fx-font-family: "Segoe UI"; /* Ya que usas esta fuente */
+    -fx-cursor: hand; /* Manita al pasar el mouse */
+}
+
+.boton-azul:hover {
+    /* Un 15% más oscuro para dar efecto de "presionar" */
+    -fx-background-color: #1C63C0; 
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 1); /* Sombra sutil */
+
+}	
+
+/* ================================================= */
+/* === ALINEACIÓN DE COLUMNAS (Header y Celda) === */
+/* ================================================= */
+
+/* 1. ALINEACIÓN IZQUIERDA (Para texto: Nombres, Correos) */
+/* Forzamos que tanto la celda como la etiqueta del título se vayan a la izquierda */
+
+.columna-izquierda.table-cell {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 15px; /* Un poco de margen izquierdo */
+}
+
+.table-view .column-header.columna-izquierda .label {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 15px; /* El MISMO margen para que queden alineados como regla */
+}
+
+/* 2. ALINEACIÓN CENTRO (Para números: ID, Tutorados) */
+/* Forzamos que celda y título estén en el puro centro */
+
+.columna-centro.table-cell {
+    -fx-alignment: CENTER;
+    -fx-padding: 0;
+}
+
+.table-view .column-header.columna-centro .label {
+    -fx-alignment: CENTER;
+    -fx-padding: 0;
+
+}
+
+/* ================================================= */
+/* === DATEPICKER ESTILO PRO (CORREGIDO) === */
+/* ================================================= */
+
+/* --- EL CAMPO DE TEXTO (INPUT) --- */
+.date-picker {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Hacemos que la cajita se vea igual a tus otros TextFields */
+.date-picker > .text-field {
+    -fx-background-color: #f4f4f4;
+    -fx-border-color: #d1d1d1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px 0 0 4px; /* Redondeado solo a la izquierda */
+    -fx-background-radius: 4px 0 0 4px;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+    -fx-padding: 8 12 8 12;
+}
+
+/* El botón de la derecha (calendario) */
+.date-picker > .arrow-button {
+    -fx-background-color: #d1d1d1; /* Un fondo sutil para unirlo al borde */
+    -fx-background-insets: 1;
+    -fx-background-radius: 0 4px 4px 0; /* Redondeado a la derecha */
+    -fx-cursor: hand;
+    -fx-padding: 0 8 0 8;
+}
+
+.date-picker > .arrow-button .arrow {
+    -fx-background-color: #555555; /* Icono gris oscuro */
+    -fx-padding: 4px;
+}
+
+/* ================================================= */
+/* === EL POPUP (LA VENTANA FLOTANTE) === */
+/* ================================================= */
+
+.date-picker-popup {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 10, 0, 0, 4);
+    -fx-border-color: transparent;
+    -fx-padding: 10px;
+}
+
+/* Fondo transparente para los contenedores internos */
+.date-picker-popup > .month-year-pane,
+.date-picker-popup > .calendar-grid {
+    -fx-background-color: transparent;
+}
+
+/* --- 1. ENCABEZADO (MES Y AÑO) --- */
+/* Forzamos el color AZUL en los textos del spinner */
+.date-picker-popup .spinner > .label {
+    -fx-text-fill: #092C4C; /* Tu Azul */
+    -fx-font-family: "Segoe UI";
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+/* Flechas de navegación (< >) */
+.date-picker-popup .spinner .button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+.date-picker-popup .spinner .button .left-arrow,
+.date-picker-popup .spinner .button .right-arrow {
+    -fx-background-color: #092C4C; /* Flechas azules */
+}
+
+/* --- 2. DÍAS DE LA SEMANA (Sun, Mon...) --- */
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: #092C4C;
+    -fx-font-family: "Segoe UI";
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* ================================================= */
+/* === CORRECCIÓN FINAL: CÍRCULO AZUL SÓLIDO === */
+/* ================================================= */
+
+/* 1. REGLA GENERAL PARA CELDAS */
+.date-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Segoe UI";
+    -fx-alignment: CENTER;
+    -fx-background-radius: 50%; /* Siempre redondos */
+    -fx-border-color: transparent; /* Adiós bordes cuadrados */
+    -fx-font-size: 13px;
+}
+
+/* 2. HOVER (Al pasar el mouse) */
+/* Círculo gris claro suave */
+.date-cell:hover {
+    -fx-background-color: #f0f0f0; 
+    -fx-background-radius: 50%;
+}
+
+/* 3. DÍA SELECCIONADO (EL IMPORTANTE) */
+/* Usamos !important para que NADA lo sobrescriba */
+.date-picker-popup .date-cell:selected {
+    -fx-background-color: #092C4C !important; /* Relleno Azul Oscuro */
+    -fx-text-fill: white !important;          /* Texto Blanco */
+    -fx-background-radius: 50% !important;    /* Círculo perfecto */
+    -fx-border-color: transparent !important; /* Sin borde */
+    -fx-font-weight: bold;
+}
+
+/* 4. ARREGLAR CONFLICTO CON FOCO (Teclado) */
+/* A veces JavaFX pone un borde azul al hacer clic, esto lo corrige */
+.date-picker-popup .date-cell:focused:selected, 
+.date-picker-popup .date-cell:selected:hover {
+    -fx-background-color: #092C4C !important; /* Mantiene el azul */
+    -fx-text-fill: white !important;
+}
+
+/* 5. DÍA DE HOY (TODAY) */
+/* Solo texto azul, SIN círculo de fondo (a menos que se seleccione) */
+.date-picker-popup .date-cell:today {
+    -fx-text-fill: #092C4C;
+    -fx-font-weight: bold;
+    -fx-background-color: transparent; /* Transparente por defecto */
+    -fx-border-color: transparent;
+}
+
+/* Si HOY es el día seleccionado, gana el círculo azul */
+.date-picker-popup .date-cell:today:selected {
+    -fx-background-color: #092C4C !important;
+    -fx-text-fill: white !important;
+}
+/* ================================================= */
+/* === TABPANE (PESTAÑAS) ESTILO VERDE === */
+/* ================================================= */
+
+/* 1. EL FONDO DE LA CABECERA (La tira detrás de las pestañas) */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: transparent; /* Transparente para que se vea limpio */
+    /* Opcional: Una línea verde fina abajo para unir todo */
+    -fx-border-color: #28AD56; 
+    -fx-border-width: 0 0 2px 0; 
+}
+
+/* 2. PESTAÑA INACTIVA (ESTADO NORMAL) */
+.tab {
+    -fx-background-color: #f4f4f4; /* Gris muy suave para que parezca "atrás" */
+    -fx-background-radius: 4px 4px 0 0; /* Redondeado solo arriba */
+    -fx-background-insets: 0;
+    -fx-border-color: #d1d1d1; /* Borde sutil */
+    -fx-border-width: 1px 1px 0 1px; /* Sin borde abajo */
+    -fx-padding: 8 20 8 20; /* Espacio cómodo */
+}
+
+/* Texto de la pestaña inactiva */
+.tab .tab-label {
+    -fx-text-fill: #757575; /* Gris oscuro (discreto) */
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* 3. EFECTO HOVER (AL PASAR EL MOUSE) */
+.tab:hover {
+    -fx-background-color: #e8f5e9; /* Un verde casi blanco, muy sutil */
+    -fx-cursor: hand;
+}
+
+/* 4. PESTAÑA SELECCIONADA (LA VERDE) */
+.tab:selected {
+    -fx-background-color: #28AD56; /* TU VERDE DE BOTONES */
+    -fx-border-color: #28AD56;     /* El borde también se vuelve verde */
+    
+    /* Pequeño truco: La pestaña crece 2px para tapar la línea de abajo */
+    -fx-background-insets: -2 0 0 0; 
+}
+
+/* Texto de la pestaña seleccionada */
+.tab:selected .tab-label {
+    -fx-text-fill: white; /* Blanco para máximo contraste */
+}
+
+/* 5. EL CONTENIDO DEL TAB (El panel blanco de abajo) */
+.tab-pane .tab-content-area {
+    -fx-background-color: white;
+    -fx-border-color: #28AD56; /* Borde verde rodeando el contenido */
+    -fx-border-width: 0 1px 1px 1px; /* Izquierda, Abajo, Derecha */
+    -fx-padding: 20px;
+}

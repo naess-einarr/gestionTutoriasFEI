@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="749.0" prefWidth="1380.0" style="-fx-background-color: white;" stylesheets="@../recurso/estilos.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gtuv.controlador.AsignacionTutoradoController">
+   <children>
+      <Pane prefHeight="75.0" prefWidth="1380.0" style="-fx-background-color: #18529D;">
+         <children>
+            <ImageView fitHeight="70.0" fitWidth="74.0" layoutX="655.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../recurso/logouvsinfondo.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+      <Label layoutX="561.0" layoutY="106.0" text="Tutor:" textFill="#092c4c">
+         <font>
+            <Font name="Segoe UI Bold" size="23.0" />
+         </font>
+      </Label>
+      <Label layoutX="47.0" layoutY="188.0" text="Buscar tutorado:" textFill="#777777">
+         <font>
+            <Font name="Segoe UI Bold" size="16.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtBuscarTutorado" layoutX="47.0" layoutY="216.0" prefHeight="35.0" prefWidth="409.0" promptText="Ej. Juan Alberto" style="-fx-padding: 8 40 8 12;" />
+      <TableView fx:id="tblTutoradosDisponibles" layoutX="46.0" layoutY="292.0" prefHeight="344.0" prefWidth="550.0">
+         <columns>
+            <TableColumn fx:id="colNombreDisponible" prefWidth="275.99995040893555" text="Nombre(s)" />
+            <TableColumn fx:id="colMatriculaDisponible" minWidth="3.20001220703125" prefWidth="143.2000732421875" text="Matrícula" />
+            <TableColumn fx:id="colSemestreDisponible" prefWidth="104.79998779296875" text="Semestre" />
+         </columns>
+      </TableView>
+      <Button alignment="CENTER" layoutX="44.0" layoutY="678.0" mnemonicParsing="false" onAction="#clicRegresar" prefHeight="40.0" prefWidth="180.0" styleClass="boton-gris" text="Regresar">
+         <graphic>
+            <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../recurso/material-symbols--arrow-back-rounded.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </Button>
+      <Label fx:id="lblNombreTutor" layoutX="635.0" layoutY="106.0" prefHeight="28.0" prefWidth="556.0" text="Label" textFill="#092c4c">
+         <font>
+            <Font name="Segoe UI Bold" size="23.0" />
+         </font>
+      </Label>
+      <Button fx:id="btnAsignar" alignment="CENTER" layoutX="615.0" layoutY="375.0" mnemonicParsing="false" onAction="#clicAsignar" prefHeight="40.0" prefWidth="149.0" styleClass="boton-verde" text="Asignar">
+         <graphic>
+            <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../recurso/ep--right.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </Button>
+      <Button alignment="CENTER" layoutX="614.0" layoutY="484.0" mnemonicParsing="false" onAction="#clicDesasignar" prefHeight="40.0" prefWidth="150.0" styleClass="boton-azul" text="Desasignar">
+         <graphic>
+            <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../recurso/material-symbols--arrow-back-rounded.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </Button>
+      <TableView fx:id="tblTutoradosAsignados" layoutX="780.0" layoutY="292.0" prefHeight="344.0" prefWidth="550.0">
+         <columns>
+            <TableColumn fx:id="colNombreAsignado" prefWidth="268.00006103515625" text="Nombre(s)" />
+            <TableColumn fx:id="colMatriculaAsignado" minWidth="3.20001220703125" prefWidth="152.0" text="Matrícula" />
+            <TableColumn fx:id="colSemestreAsignado" prefWidth="105.5999755859375" text="Semestre" />
+         </columns>
+      </TableView>
+      <Label layoutX="46.0" layoutY="265.0" text="Tutorados sin asignación:" textFill="#777777">
+         <font>
+            <Font name="Segoe UI Bold" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="780.0" layoutY="265.0" text="Tutorados asignados al tutor:" textFill="#777777">
+         <font>
+            <Font name="Segoe UI Bold" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="46.0" layoutY="100.0" text="Asignaciones" textFill="#092c4c">
+         <font>
+            <Font name="Segoe UI Bold" size="32.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblContadorTutorados" layoutX="1019.0" layoutY="261.0" prefHeight="28.0" prefWidth="70.0" text="Label" textFill="#092c4c">
+         <font>
+            <Font name="Segoe UI Bold" size="16.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="21.0" fitWidth="18.0" layoutX="421.0" layoutY="225.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../recurso/Vector.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>
