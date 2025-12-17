@@ -62,7 +62,7 @@ CREATE TABLE `asistencia` (
   KEY `fk_asist_alum` (`idTutorado`),
   CONSTRAINT `fk_asist_alum` FOREIGN KEY (`idTutorado`) REFERENCES `tutorado` (`idTutorado`),
   CONSTRAINT `fk_asist_rep` FOREIGN KEY (`idReporteTutoria`) REFERENCES `reporte_tutoria` (`idReporteTutoria`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=142 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -71,7 +71,7 @@ CREATE TABLE `asistencia` (
 
 LOCK TABLES `asistencia` WRITE;
 /*!40000 ALTER TABLE `asistencia` DISABLE KEYS */;
-INSERT INTO `asistencia` VALUES (1,1,1,1,1),(2,1,2,1,0),(3,2,1,1,1),(4,2,8,1,1),(5,2,9,1,1),(6,2,15,1,1),(7,2,18,1,1),(8,2,20,1,1),(9,2,21,1,1),(10,2,43,1,0),(11,2,44,1,0),(12,2,49,1,0),(13,2,28,1,0),(14,2,36,1,0);
+INSERT INTO `asistencia` VALUES (97,9,27,1,1),(98,9,28,1,0),(99,9,29,1,0),(100,9,30,1,0),(101,9,31,1,0),(102,9,32,1,0),(103,9,33,1,0),(104,9,34,1,0),(105,9,35,1,0),(106,9,36,1,0),(107,9,37,1,0),(108,9,38,1,0),(109,9,39,1,0),(112,10,27,1,1),(113,10,28,1,1),(114,10,29,1,0),(115,10,30,1,0),(116,10,31,1,0),(117,10,32,1,0),(118,10,33,1,0),(119,10,34,1,0),(120,10,35,1,0),(121,10,36,1,0),(122,10,37,1,0),(123,10,38,1,0),(124,10,39,1,0),(127,11,27,1,1),(128,11,28,1,1),(129,11,29,1,1),(130,11,30,1,0),(131,11,31,1,0),(132,11,32,1,0),(133,11,33,1,0),(134,11,34,1,0),(135,11,35,1,0),(136,11,36,1,0),(137,11,37,1,0),(138,11,38,1,0),(139,11,39,1,0);
 /*!40000 ALTER TABLE `asistencia` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -285,7 +285,7 @@ CREATE TABLE `problematica_academica` (
   KEY `fk_prob_alum` (`idTutorado`),
   CONSTRAINT `fk_prob_alum` FOREIGN KEY (`idTutorado`) REFERENCES `tutorado` (`idTutorado`),
   CONSTRAINT `fk_prob_rep` FOREIGN KEY (`idReporteTutoria`) REFERENCES `reporte_tutoria` (`idReporteTutoria`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -294,7 +294,7 @@ CREATE TABLE `problematica_academica` (
 
 LOCK TABLES `problematica_academica` WRITE;
 /*!40000 ALTER TABLE `problematica_academica` DISABLE KEYS */;
-INSERT INTO `problematica_academica` VALUES (1,1,1,'ACADEMICA','El profesor no ha entregado calificaciones parciales y el examen es mañana.','Programación Orientada a Objetos','Fredy Castañeda Sánchez'),(2,1,1,'PERSONAL','El alumno reporta dificultades económicas para asistir a la universidad.',NULL,NULL),(3,2,1,'ACADEMICA','Dificultad generalizada con los conceptos de polimorfismo.','Programación Orientada a Objetos','Fredy Castañeda Sánchez'),(4,2,8,'PERSONAL','El estudiante menciona problemas de salud que afectan su asistencia matutina.',NULL,NULL);
+INSERT INTO `problematica_academica` VALUES (16,9,27,'ACADEMICA','Dificultades con la lógica de programación en Fundamentos.','Fundamentos de Programación','Mtra. Solange'),(17,10,28,'ACADEMICA','Reprobó primer parcial de Matemáticas Discretas.','Matemáticas Discretas','Dr. Juan Pérez'),(18,11,29,'PERSONAL','El estudiante manifiesta problemas familiares que afectan su concentración.',NULL,NULL);
 /*!40000 ALTER TABLE `problematica_academica` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -314,7 +314,7 @@ CREATE TABLE `problematica_seleccionada` (
   KEY `fk_sel_prob` (`idProblematica`),
   CONSTRAINT `fk_sel_prob` FOREIGN KEY (`idProblematica`) REFERENCES `problematica_academica` (`idProblematica`),
   CONSTRAINT `fk_sel_rg` FOREIGN KEY (`idReporteGeneral`) REFERENCES `reporte_general` (`idReporteGeneral`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -323,7 +323,7 @@ CREATE TABLE `problematica_seleccionada` (
 
 LOCK TABLES `problematica_seleccionada` WRITE;
 /*!40000 ALTER TABLE `problematica_seleccionada` DISABLE KEYS */;
-INSERT INTO `problematica_seleccionada` VALUES (7,2,1),(8,2,2),(12,3,3);
+INSERT INTO `problematica_seleccionada` VALUES (14,11,18);
 /*!40000 ALTER TABLE `problematica_seleccionada` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -353,7 +353,7 @@ CREATE TABLE `programa_educativo` (
 
 LOCK TABLES `programa_educativo` WRITE;
 /*!40000 ALTER TABLE `programa_educativo` DISABLE KEYS */;
-INSERT INTO `programa_educativo` VALUES (1,'Ingeniería en Ciencas de Datos',22,NULL),(2,'Ingeniería en Sistemas y Tecnologías de la Información',NULL,14),(3,'Ingeniería de Software',7,9),(4,'Ingeniería de Ciberseguridad e Infraestructura de Computo',21,19);
+INSERT INTO `programa_educativo` VALUES (1,'Ingeniería en Ciencas de Datos',22,23),(2,'Ingeniería en Sistemas y Tecnologías de la Información',13,14),(3,'Ingeniería de Software',7,9),(4,'Ingeniería de Ciberseguridad e Infraestructura de Computo',21,19);
 /*!40000 ALTER TABLE `programa_educativo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -373,7 +373,7 @@ CREATE TABLE `reporte_general` (
   `comentariosGenerales` varchar(300) NOT NULL,
   `totalAsistentes` int DEFAULT '0',
   `totalEnRiesgo` int DEFAULT '0',
-  `estatus` enum('BORRADOR','ENVIADO') DEFAULT 'BORRADOR',
+  `estatus` enum('BORRADOR','ENVIADO','REVISADO') DEFAULT 'BORRADOR',
   PRIMARY KEY (`idReporteGeneral`),
   KEY `fk_rg_coord` (`idCoordinador`),
   KEY `fk_rg_sesion` (`idSesion`),
@@ -381,7 +381,7 @@ CREATE TABLE `reporte_general` (
   CONSTRAINT `fk_rg_coord` FOREIGN KEY (`idCoordinador`) REFERENCES `usuario` (`idUsuario`),
   CONSTRAINT `fk_rg_pe` FOREIGN KEY (`idProgramaEducativo`) REFERENCES `programa_educativo` (`idProgramaEducativo`),
   CONSTRAINT `fk_rg_sesion` FOREIGN KEY (`idSesion`) REFERENCES `sesion_tutoria` (`idSesion`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -390,7 +390,7 @@ CREATE TABLE `reporte_general` (
 
 LOCK TABLES `reporte_general` WRITE;
 /*!40000 ALTER TABLE `reporte_general` DISABLE KEYS */;
-INSERT INTO `reporte_general` VALUES (2,9,10,3,'2025-12-09 15:42:00','Buenas noches',2,1,'ENVIADO'),(3,9,17,3,'2025-12-14 18:35:13','Los alumnos han presentado inconformidad respecto a la manera en que fueron asignadas las experiencias educativas para el próximo semestre.',12,7,'ENVIADO');
+INSERT INTO `reporte_general` VALUES (9,9,10,3,'2025-10-15 06:17:04','Se requiere el apoyo de asesorias PAFIS de la experiencia educativa para el tutorado.',13,1,'REVISADO'),(10,9,17,3,'2025-10-16 18:57:41','Se incrementa la atención en tutorados de primer semestre.',13,2,'REVISADO'),(11,9,18,3,'2025-12-17 02:32:59','Se reportan 3 estudiantes en riesgo del programa de Ingeniería de Software. Se requiere canalización psicológica para el caso de Ruben Navarro.',13,3,'BORRADOR');
 /*!40000 ALTER TABLE `reporte_general` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -416,7 +416,7 @@ CREATE TABLE `reporte_tutoria` (
   CONSTRAINT `fk_rt_pe` FOREIGN KEY (`idProgramaEducativo`) REFERENCES `programa_educativo` (`idProgramaEducativo`),
   CONSTRAINT `fk_rt_sesion` FOREIGN KEY (`idSesion`) REFERENCES `sesion_tutoria` (`idSesion`),
   CONSTRAINT `fk_rt_tutor` FOREIGN KEY (`idTutor`) REFERENCES `usuario` (`idUsuario`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -425,7 +425,7 @@ CREATE TABLE `reporte_tutoria` (
 
 LOCK TABLES `reporte_tutoria` WRITE;
 /*!40000 ALTER TABLE `reporte_tutoria` DISABLE KEYS */;
-INSERT INTO `reporte_tutoria` VALUES (1,9,10,3,'El grupo muestra preocupación por la carga académica final.','ENVIADO','2025-12-09 10:30:00'),(2,9,17,3,'Reporte generado para cargar datos de prueba.','ENVIADO','2025-12-14 22:26:20');
+INSERT INTO `reporte_tutoria` VALUES (9,9,10,3,'Primera sesión: Se identifica riesgo académico temprano.','ENVIADO','2025-10-17 02:32:57'),(10,9,17,3,'Seguimiento: Se suma un caso de riesgo por inasistencias.','ENVIADO','2025-11-17 02:32:57'),(11,9,18,3,'Tercera sesión. Nuevo caso detectado con problemática personal.','ENVIADO','2025-12-17 02:32:57');
 /*!40000 ALTER TABLE `reporte_tutoria` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -502,7 +502,7 @@ CREATE TABLE `sesion_tutoria` (
   KEY `fk_sesion_pe` (`idProgramaEducativo`),
   CONSTRAINT `fk_sesion_pe` FOREIGN KEY (`idProgramaEducativo`) REFERENCES `programa_educativo` (`idProgramaEducativo`),
   CONSTRAINT `fk_sesion_periodo` FOREIGN KEY (`idPeriodo`) REFERENCES `periodo_escolar` (`idPeriodo`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -511,7 +511,7 @@ CREATE TABLE `sesion_tutoria` (
 
 LOCK TABLES `sesion_tutoria` WRITE;
 /*!40000 ALTER TABLE `sesion_tutoria` DISABLE KEYS */;
-INSERT INTO `sesion_tutoria` VALUES (10,3,3,1,'2025-12-15','CERRADA'),(11,3,2,1,'2025-12-11','CERRADA'),(12,3,2,2,'2025-12-15','CERRADA'),(13,3,2,3,'2025-12-17','CERRADA'),(14,3,2,4,'2025-12-18','ABIERTA'),(15,3,4,1,'2025-12-15','CERRADA'),(16,3,4,2,'2025-12-17','ABIERTA'),(17,3,3,2,'2025-12-16','ABIERTA');
+INSERT INTO `sesion_tutoria` VALUES (10,3,3,1,'2025-12-15','CERRADA'),(11,3,2,1,'2025-12-11','CERRADA'),(12,3,2,2,'2025-12-15','CERRADA'),(13,3,2,3,'2025-12-17','CERRADA'),(14,3,2,4,'2025-12-18','ABIERTA'),(15,3,4,1,'2025-12-15','CERRADA'),(16,3,4,2,'2025-12-17','ABIERTA'),(17,3,3,2,'2025-12-16','CERRADA'),(18,3,3,3,'2025-12-17','ABIERTA');
 /*!40000 ALTER TABLE `sesion_tutoria` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -548,7 +548,7 @@ CREATE TABLE `tutorado` (
 
 LOCK TABLES `tutorado` WRITE;
 /*!40000 ALTER TABLE `tutorado` DISABLE KEYS */;
-INSERT INTO `tutorado` VALUES (1,'S23014093','Marcos Zenón','Sánchez','','zs23014093@estudiantes.uv.mx',3,5,1,1),(2,'S23014011','Jorge Manuel','Cobos','Castro','zs23014011@estudiantes.uv.mx',1,5,1,0),(3,'S22317478','Beatriz','Hernandez','Gil','zS22317478@estudiantes.uv.mx',1,9,1,0),(4,'S24112906','Carlos','Martinez','Sanz','zS24112906@estudiantes.uv.mx',4,2,1,0),(5,'S24934208','Andrea','Escudero','Sanchez','zS24934208@estudiantes.uv.mx',1,9,1,0),(6,'S22375627','Diego','Garrido','Hernandez','zS22375627@estudiantes.uv.mx',1,8,1,0),(7,'S23809182','Natalia','Gil','Ruiz','zS23809182@estudiantes.uv.mx',4,10,1,0),(8,'S23792863','David','Serrano','Lopez','zS23792863@estudiantes.uv.mx',3,9,1,1),(9,'S21339406','Sofia','Dominguez','Garrido','zS21339406@estudiantes.uv.mx',3,1,1,1),(10,'S21131887','Diego','Gil','Serrano','zS21131887@estudiantes.uv.mx',4,8,1,0),(11,'S21219590','Patricia','Jimenez','Martinez','zS21219590@estudiantes.uv.mx',1,10,1,0),(12,'S21453214','Monica','Morales','Garcia','zS21453214@estudiantes.uv.mx',1,7,1,0),(13,'S22198873','Alberto','Torres','Ortiz','zS22198873@estudiantes.uv.mx',4,9,1,0),(14,'S21457807','Beatriz','Castillo','Ramos','zS21457807@estudiantes.uv.mx',2,6,1,0),(15,'S20842007','Pilar','Iglesias','Marin','zS20842007@estudiantes.uv.mx',3,1,1,1),(16,'S21920671','Patricia','Gomez','Guerrero','zS21920671@estudiantes.uv.mx',4,8,1,0),(17,'S21635068','Patricia','Castro','Jimenez','zS21635068@estudiantes.uv.mx',1,9,1,0),(18,'S23124809','Roberto','Hernandez','Santos','zS23124809@estudiantes.uv.mx',3,7,1,1),(19,'S20851061','Jorge','Rubio','Gutierrez','zS20851061@estudiantes.uv.mx',1,2,1,0),(20,'S22923114','David','Molina','Jimenez','zS22923114@estudiantes.uv.mx',3,2,1,1),(21,'S23616747','Claudia','Cano','Martin','zS23616747@estudiantes.uv.mx',3,12,1,1),(22,'S20786891','Andrea','Ramos','Hernandez','zS20786891@estudiantes.uv.mx',2,7,1,0),(23,'S20163953','Elena','Muñoz','Morales','zS20163953@estudiantes.uv.mx',2,10,1,0),(24,'S22784313','Beatriz','Rubio','Ortiz','zS22784313@estudiantes.uv.mx',1,12,1,0),(25,'S24249686','Ana','Diaz','Garrido','zS24249686@estudiantes.uv.mx',1,11,1,0),(26,'S20841239','Angel','Prieto','Alvarez','zS20841239@estudiantes.uv.mx',2,3,1,0),(27,'S24700791','Julia','Sanz','Diaz','zS24700791@estudiantes.uv.mx',1,12,1,0),(28,'S23777865','Alejandro','Castro','Nuñez','zS23777865@estudiantes.uv.mx',3,2,1,0),(29,'S20529582','Ruben','Navarro','Navarro','zS20529582@estudiantes.uv.mx',4,10,1,0),(30,'S20369309','Patricia','Castillo','Lozano','zS20369309@estudiantes.uv.mx',2,3,1,0),(31,'S23325740','David','Alonso','Morales','zS23325740@estudiantes.uv.mx',2,10,1,0),(32,'S22309079','Marta','Lozano','Martin','zS22309079@estudiantes.uv.mx',4,2,1,0),(33,'S21461072','Jesus','Hernandez','Sanchez','zS21461072@estudiantes.uv.mx',2,6,1,0),(34,'S21573789','Laura','Sanchez','Molina','zS21573789@estudiantes.uv.mx',1,2,1,0),(35,'S22657598','Alejandro','Lopez','Perez','zS22657598@estudiantes.uv.mx',1,3,1,0),(36,'S22733064','Silvia','Garrido','Diaz','zS22733064@estudiantes.uv.mx',3,2,1,0),(37,'S23775679','Alberto','Molina','Castro','zS23775679@estudiantes.uv.mx',2,2,1,0),(38,'S20574910','Raquel','Alvarez','Muñoz','zS20574910@estudiantes.uv.mx',1,6,1,0),(39,'S20562678','Jesus','Gonzalez','Cortes','zS20562678@estudiantes.uv.mx',2,6,1,0),(40,'S24998040','Patricia','Muñoz','Martin','zS24998040@estudiantes.uv.mx',4,4,1,0),(41,'S24539623','Lorena','Morales','Dominguez','zS24539623@estudiantes.uv.mx',4,6,1,0),(42,'S23235062','Juan','Lozano','Suarez','zS23235062@estudiantes.uv.mx',1,8,1,0),(43,'S21732541','Angel','Nuñez','Navarro','zS21732541@estudiantes.uv.mx',3,7,1,0),(44,'S22685231','Fernando','Romero','Rodriguez','zS22685231@estudiantes.uv.mx',3,7,1,0),(45,'S21725464','Silvia','Serrano','Gonzalez','zS21725464@estudiantes.uv.mx',1,7,1,0),(46,'S22895089','Cristina','Dominguez','Garrido','zS22895089@estudiantes.uv.mx',4,3,1,0),(47,'S21626444','Silvia','Prieto','Marin','zS21626444@estudiantes.uv.mx',2,11,1,0),(48,'S20804635','Natalia','Torres','Gonzalez','zS20804635@estudiantes.uv.mx',4,8,1,0),(49,'S22897686','Carmen','Iglesias','Fernandez','zS22897686@estudiantes.uv.mx',3,10,0,0),(50,'S21475562','Marta','Garrido','Alonso','zS21475562@estudiantes.uv.mx',2,1,1,0),(51,'S21155572','Rosa','Cortes','Molina','zS21155572@estudiantes.uv.mx',2,3,1,0),(52,'S20708431','Carlos','Iglesias','Ramos','zS20708431@estudiantes.uv.mx',4,3,1,0),(53,'S23014045','Mario','Montes','','zs23014045@estudiantes.uv.mx',2,1,0,0),(54,'S23025686','Hugo','Morales','','Zs23025686@estudiantes.uv.mx',3,5,0,0);
+INSERT INTO `tutorado` VALUES (1,'S23014093','Marcos Zenón','Sánchez','','zS23014093@estudiantes.uv.mx',1,1,1,0),(2,'S23014011','Jorge Manuel','Cobos','Castro','zS23014011@estudiantes.uv.mx',1,1,1,0),(3,'S22317478','Beatriz','Hernandez','Gil','zS22317478@estudiantes.uv.mx',1,1,1,0),(4,'S24112906','Carlos','Martinez','Sanz','zS24112906@estudiantes.uv.mx',1,3,1,0),(5,'S24934208','Andrea','Escudero','Sanchez','zS24934208@estudiantes.uv.mx',1,3,1,0),(6,'S22375627','Diego','Garrido','Hernandez','zS22375627@estudiantes.uv.mx',1,3,1,0),(7,'S23809182','Natalia','Gil','Ruiz','zS23809182@estudiantes.uv.mx',1,5,1,0),(8,'S23792863','David','Serrano','Lopez','zS23792863@estudiantes.uv.mx',1,5,1,0),(9,'S21339406','Sofia','Dominguez','Garrido','zS21339406@estudiantes.uv.mx',1,5,1,0),(10,'S21131887','Diego','Gil','Serrano','zS21131887@estudiantes.uv.mx',1,7,1,0),(11,'S21219590','Patricia','Jimenez','Martinez','zS21219590@estudiantes.uv.mx',1,7,1,0),(12,'S21453214','Monica','Morales','Garcia','zS21453214@estudiantes.uv.mx',1,7,1,0),(13,'S22198873','Alberto','Torres','Ortiz','zS22198873@estudiantes.uv.mx',1,9,1,0),(14,'S21457807','Beatriz','Castillo','Ramos','zS21457807@estudiantes.uv.mx',2,1,1,0),(15,'S20842007','Pilar','Iglesias','Marin','zS20842007@estudiantes.uv.mx',2,1,1,0),(16,'S21920671','Patricia','Gomez','Guerrero','zS21920671@estudiantes.uv.mx',2,1,1,0),(17,'S21635068','Patricia','Castro','Jimenez','zS21635068@estudiantes.uv.mx',2,3,1,0),(18,'S23124809','Roberto','Hernandez','Santos','zS23124809@estudiantes.uv.mx',2,3,1,0),(19,'S20851061','Jorge','Rubio','Gutierrez','zS20851061@estudiantes.uv.mx',2,3,1,0),(20,'S22923114','David','Molina','Jimenez','zS22923114@estudiantes.uv.mx',2,5,1,0),(21,'S23616747','Claudia','Cano','Martin','zS23616747@estudiantes.uv.mx',2,5,1,0),(22,'S20786891','Andrea','Ramos','Hernandez','zS20786891@estudiantes.uv.mx',2,5,1,0),(23,'S20163953','Elena','Muñoz','Morales','zS20163953@estudiantes.uv.mx',2,7,1,0),(24,'S22784313','Beatriz','Rubio','Ortiz','zS22784313@estudiantes.uv.mx',2,7,1,0),(25,'S24249686','Ana','Diaz','Garrido','zS24249686@estudiantes.uv.mx',2,7,1,0),(26,'S20841239','Angel','Prieto','Alvarez','zS20841239@estudiantes.uv.mx',2,9,1,0),(27,'S24700791','Julia','Sanz','Diaz','zS24700791@estudiantes.uv.mx',3,1,1,1),(28,'S23777865','Alejandro','Castro','Nuñez','zS23777865@estudiantes.uv.mx',3,1,1,1),(29,'S20529582','Ruben','Navarro','Navarro','zS20529582@estudiantes.uv.mx',3,1,1,1),(30,'S20369309','Patricia','Castillo','Lozano','zS20369309@estudiantes.uv.mx',3,3,1,0),(31,'S23325740','David','Alonso','Morales','zS23325740@estudiantes.uv.mx',3,3,1,0),(32,'S22309079','Marta','Lozano','Martin','zS22309079@estudiantes.uv.mx',3,3,1,0),(33,'S21461072','Jesus','Hernandez','Sanchez','zS21461072@estudiantes.uv.mx',3,5,1,0),(34,'S21573789','Laura','Sanchez','Molina','zS21573789@estudiantes.uv.mx',3,5,1,0),(35,'S22657598','Alejandro','Lopez','Perez','zS22657598@estudiantes.uv.mx',3,5,1,0),(36,'S22733064','Silvia','Garrido','Diaz','zS22733064@estudiantes.uv.mx',3,7,1,0),(37,'S23775679','Alberto','Molina','Castro','zS23775679@estudiantes.uv.mx',3,7,1,0),(38,'S20574910','Raquel','Alvarez','Muñoz','zS20574910@estudiantes.uv.mx',3,6,1,0),(39,'S20562678','Jesus','Gonzalez','Cortes','zS20562678@estudiantes.uv.mx',3,7,1,0),(40,'S24998040','Patricia','Muñoz','Martin','zS24998040@estudiantes.uv.mx',4,9,1,0),(41,'S24539623','Lorena','Morales','Dominguez','zS24539623@estudiantes.uv.mx',4,1,1,0),(42,'S23235062','Juan','Lozano','Suarez','zS23235062@estudiantes.uv.mx',4,1,1,0),(43,'S21732541','Angel','Nuñez','Navarro','zS21732541@estudiantes.uv.mx',4,1,1,0),(44,'S22685231','Fernando','Romero','Rodriguez','zS22685231@estudiantes.uv.mx',4,3,1,0),(45,'S21725464','Silvia','Serrano','Gonzalez','zS21725464@estudiantes.uv.mx',4,3,1,0),(46,'S22895089','Cristina','Dominguez','Garrido','zS22895089@estudiantes.uv.mx',4,3,1,0),(47,'S21626444','Silvia','Prieto','Marin','zS21626444@estudiantes.uv.mx',4,5,1,0),(48,'S20804635','Natalia','Torres','Gonzalez','zS20804635@estudiantes.uv.mx',4,5,1,0),(49,'S22897686','Carmen','Iglesias','Fernandez','zS22897686@estudiantes.uv.mx',4,5,1,0),(50,'S21475562','Marta','Garrido','Alonso','zS21475562@estudiantes.uv.mx',4,7,1,0),(51,'S21155572','Rosa','Cortes','Molina','zS21155572@estudiantes.uv.mx',4,7,1,0),(52,'S20708431','Carlos','Iglesias','Ramos','zS20708431@estudiantes.uv.mx',4,7,1,0),(53,'S23014045','Mario','Montes','','zS23014045@estudiantes.uv.mx',4,9,1,0),(54,'S23025686','Hugo','Morales','','zS23025686@estudiantes.uv.mx',4,9,1,0);
 /*!40000 ALTER TABLE `tutorado` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -573,7 +573,7 @@ CREATE TABLE `usuario` (
   PRIMARY KEY (`idUsuario`),
   UNIQUE KEY `noTrabajador` (`noTrabajador`),
   UNIQUE KEY `correo` (`correo`)
-) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -582,7 +582,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
-INSERT INTO `usuario` VALUES (7,'123456','Jorge Manuel','Cobos','','jorge@uv.mx','$2a$10$YnSMxFHyK6.0S1HBqb4T2ezTflqSnqAyFLxobTP0wnkKYOOt/aLmW',1,0,1),(8,'23456','Marcos','Sanchez','Mendizabal','marcosz@uv.mx','$2a$10$.x8kwRoykoC/bwxzSvfAoutXPI8GSba8mNxUOmqz7NNBeXDdYP5SK',0,1,1),(9,'987654','Ramón','Gomez','Romero','ramongomez@uv.mx','$2a$10$TlB0BzDiMcy4V1KKxT4QC.v7umCknAtpFx3ewwGqu45ME3N8lip/O',0,1,1),(10,'873649','Irma','Reyes','Mendez','irmareyes@uv.mx','$2a$10$3XzZy/Lt9tSTUrt3M/vP1.ltXVLY4qfxw63BcR4ITqJc9USnGCyDq',0,1,1),(11,'817391','Maria','Perez','Rodriguez','mariape@uv.mx','$2a$10$Y/R2a6ikeqcTGKt.jl5S4.U5orgElISg94M8o80JZjM0IXNmMQAjC',0,1,1),(12,'128377','Lizeth','Perez','','lizperez@uv.mx','$2a$10$A1VxzjDrDcbwq/c4pziunOrfydL0vh6Bo1R4pVfNsHghsWFo9bTiC',0,1,1),(13,'567890','Homero','Gomez','Bolaños','homgom@uv.mx','$2a$10$rA5eW6D7K/vxSni8vaOb0ODwN8g.JoUNGxeLLZzgrKkmz.JJL4UIm',0,1,1),(14,'476892','Belinda','Calixto','Benavides','beca@uv.mx','$2a$10$7WS4TwRWZ/s6886B3iVrsuc4ZC1spgHpbGpDVX3XXAtjIUjuLa/hS',0,1,1),(15,'258487','Guillermo','Valdez','Valdez','guille@uv.mx','$2a$10$fFGmu7c7RQPUFwiIYQXWPeUk6pOTk6dA12tVx4nbFxGVNcxKjVfki',1,0,1),(16,'787878','Orlando','Gomez','Valdez','orlag@uv.mx','$2a$10$PcHpOmlYFXdvXM6QQ771hOi4/mkRlMOihjYmvoiWiOH9yAugrogGa',1,1,1),(17,'676767','Ahmed','Buenavista','Rosiles','buenavi@uv.mx','$2a$10$sFNLZkCOP0BWSj8PwybQ8.XHSyDUZ4JIL0PVrxEQq.ZAAcyMa7xMC',0,0,1),(18,'565656','Manuel','Rivera','Gonzalez','manu@uv.mx','$2a$10$hvRhsfsJ5JfRIaeqKy2z3evXGUy1Ulnxex2p2pO9sB1/BoSV6FpQW',0,0,1),(19,'232323','Oliver','Atom','Hernandez','oliatom@uv.mx','$2a$10$2aCMEbSiszoV6uxyiEbGs.MS86A9Gcmyw5uSJexwef5.inLZ9Msj2',0,1,1),(20,'653782','Ramon','Gomez','','ramongo@uv.mx','$2a$10$.HGOnPKmF4HuIbW9ZxgqI.aP7vBZti3sn.mLJeJlWmGinGiJkkXBu',0,0,1),(21,'723846','Prueba','Prueba','Prueba','prueba@uv.mx','$2a$10$hP8ShqF.NaOpsiScDfp8OenqAyJ94.Chdec7faLZ/tWHhb8iiALIa',0,0,1),(22,'345678','dffhgffgjh','jhghjkj','','asteroide@uv.mx','$2a$10$1IZH.n9WGvuEAmF3NjyI7uSmJ5xvcqz6.jgOC69PizyNaM3p4pWCK',0,1,1);
+INSERT INTO `usuario` VALUES (7,'123456','Jorge Manuel','Cobos','','jorge@uv.mx','$2a$10$YnSMxFHyK6.0S1HBqb4T2ezTflqSnqAyFLxobTP0wnkKYOOt/aLmW',1,0,1),(8,'23456','Marcos','Sanchez','Mendizabal','marcosz@uv.mx','$2a$10$.x8kwRoykoC/bwxzSvfAoutXPI8GSba8mNxUOmqz7NNBeXDdYP5SK',0,1,1),(9,'987654','Ramón','Gomez','Romero','ramongomez@uv.mx','$2a$10$TlB0BzDiMcy4V1KKxT4QC.v7umCknAtpFx3ewwGqu45ME3N8lip/O',0,1,1),(10,'873649','Irma','Reyes','Mendez','irmareyes@uv.mx','$2a$10$3XzZy/Lt9tSTUrt3M/vP1.ltXVLY4qfxw63BcR4ITqJc9USnGCyDq',0,1,1),(11,'817391','Maria','Perez','Rodriguez','mariape@uv.mx','$2a$10$Y/R2a6ikeqcTGKt.jl5S4.U5orgElISg94M8o80JZjM0IXNmMQAjC',0,1,1),(12,'128377','Lizeth','Perez','','lizperez@uv.mx','$2a$10$A1VxzjDrDcbwq/c4pziunOrfydL0vh6Bo1R4pVfNsHghsWFo9bTiC',0,1,1),(13,'567890','Homero','Gomez','Bolaños','homgom@uv.mx','$2a$10$rA5eW6D7K/vxSni8vaOb0ODwN8g.JoUNGxeLLZzgrKkmz.JJL4UIm',0,1,1),(14,'476892','Belinda','Calixto','Benavides','beca@uv.mx','$2a$10$7WS4TwRWZ/s6886B3iVrsuc4ZC1spgHpbGpDVX3XXAtjIUjuLa/hS',0,1,1),(15,'258487','Guillermo','Valdez','Valdez','guille@uv.mx','$2a$10$fFGmu7c7RQPUFwiIYQXWPeUk6pOTk6dA12tVx4nbFxGVNcxKjVfki',1,0,1),(16,'787878','Orlando','Gomez','Valdez','orlag@uv.mx','$2a$10$PcHpOmlYFXdvXM6QQ771hOi4/mkRlMOihjYmvoiWiOH9yAugrogGa',1,1,1),(17,'676767','Ahmed','Buenavista','Rosiles','buenavi@uv.mx','$2a$10$sFNLZkCOP0BWSj8PwybQ8.XHSyDUZ4JIL0PVrxEQq.ZAAcyMa7xMC',0,0,1),(18,'565656','Manuel','Rivera','Gonzalez','manu@uv.mx','$2a$10$hvRhsfsJ5JfRIaeqKy2z3evXGUy1Ulnxex2p2pO9sB1/BoSV6FpQW',0,0,1),(19,'232323','Oliver','Atom','Hernandez','oliatom@uv.mx','$2a$10$2aCMEbSiszoV6uxyiEbGs.MS86A9Gcmyw5uSJexwef5.inLZ9Msj2',0,1,1),(20,'653782','Ramon','Gomez','','ramongo@uv.mx','$2a$10$.HGOnPKmF4HuIbW9ZxgqI.aP7vBZti3sn.mLJeJlWmGinGiJkkXBu',0,0,1),(21,'723846','Prueba','Prueba','Prueba','prueba@uv.mx','$2a$10$hP8ShqF.NaOpsiScDfp8OenqAyJ94.Chdec7faLZ/tWHhb8iiALIa',0,0,1),(22,'345678','dffhgffgjh','jhghjkj','','asteroide@uv.mx','$2a$10$1IZH.n9WGvuEAmF3NjyI7uSmJ5xvcqz6.jgOC69PizyNaM3p4pWCK',0,1,1),(23,'502325','Paola','Palacios','Rivera','soyunhigadote@uv.mx','$2a$10$i7ss9M9sPNS6BJ0vqHzvCedI9.rsKQ1mA41/ZPs6TbVwq.LhPRZGq',0,1,1);
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -603,4 +603,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-12-16 15:16:56
+-- Dump completed on 2025-12-17  4:10:53

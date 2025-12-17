@@ -96,6 +96,12 @@ public class GestionReporteGeneralController implements Initializable, IObservad
         ReporteGeneral reporteSeleccionado = tblReportesGenerales.getSelectionModel().getSelectedItem();
         
         if (reporteSeleccionado != null) {
+            if ("REVISADO".equalsIgnoreCase(reporteSeleccionado.getEstatus())) {
+                Utilidades.mostrarAlerta("Reporte finalizado", 
+                        "Este reporte ya ha sido revisado previamente.\nNo es posible editar la respuesta.", 
+                        Alert.AlertType.INFORMATION);
+                return;
+            }
             try {
                 FXMLLoader loader = Utilidades.obtenerVistaMemoria("/com/gtuv/vista/FXMLResponderReporteGeneral.fxml");
                 Parent root = loader.load();

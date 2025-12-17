@@ -91,6 +91,7 @@ public class FormularioTutoradoController implements Initializable {
         txtApPaterno.setText(tutoradoEdicion.getApellidoPaterno());
         txtApMaterno.setText(tutoradoEdicion.getApellidoMaterno());
         txtCorreo.setText(tutoradoEdicion.getCorreo());
+        txtCorreo.setEditable(false);
         
         for(ProgramaEducativo pe : cmbProgramaEducativo.getItems()){
             if(pe.getIdProgramaEducativo() == tutoradoEdicion.getIdProgramaEducativo()){
@@ -132,10 +133,12 @@ public class FormularioTutoradoController implements Initializable {
     private void registrarTutorado(){
         Tutorado nuevoTutorado = obtenerTutoradoVista();
         
-        if(!validarMatricula(nuevoTutorado.getMatricula()))
+        if (!validarMatricula(nuevoTutorado.getMatricula())) {
             return;
-        if(!validarCorreo(nuevoTutorado.getCorreo()))
+        }
+        if (!validarCorreo(nuevoTutorado.getCorreo())) {
             return;
+        }
         
         HashMap<String, Object> respuesta = TutoradoImpl.registrarTutorado(nuevoTutorado);
         if(!(boolean)respuesta.get("error")){
@@ -150,10 +153,6 @@ public class FormularioTutoradoController implements Initializable {
     private void editarTutorado(){
         Tutorado tutoradoEditado = obtenerTutoradoVista();
         tutoradoEditado.setIdTutorado(tutoradoEdicion.getIdTutorado());
-        
-        if(!tutoradoEditado.getCorreo().equals(tutoradoEdicion.getCorreo())){
-            if(!validarCorreo(tutoradoEditado.getCorreo())) return;
-        }
         
         HashMap<String, Object> respuesta = TutoradoImpl.editarTutorado(tutoradoEditado);
         if(!(boolean)respuesta.get("error")){
@@ -223,19 +222,34 @@ public class FormularioTutoradoController implements Initializable {
         return valido;
     }
     
-    private boolean validarMatricula(String matricula){
+    private boolean validarMatricula(String matricula) {
         HashMap<String, Object> respuesta = TutoradoImpl.verificarMatricula(matricula);
-        if(!(boolean)respuesta.get("error") && (boolean)respuesta.get("existe")){
-            lblErrorMatricula.setText(respuesta.get("etiqueta").toString());
+        
+        if (!(boolean) respuesta.get("error") && (boolean) respuesta.get("existe")) {
+            
+            Object mensajeError = respuesta.get("etiqueta");
+            
+            if (mensajeError != null) {
+                lblErrorMatricula.setText(mensajeError.toString());
+            } else {
+                lblErrorMatricula.setText("La matrícula ya está registrada en el sistema.");
+            }
             return false;
         }
-        return true;
+        return true; 
     }
     
-    private boolean validarCorreo(String correo){
+    private boolean validarCorreo(String correo) {
         HashMap<String, Object> respuesta = TutoradoImpl.verificarCorreo(correo);
-        if(!(boolean)respuesta.get("error") && (boolean)respuesta.get("existe")){
-            lblErrorCorreo.setText(respuesta.get("etiqueta").toString());
+        
+        if (!(boolean) respuesta.get("error") && (boolean) respuesta.get("existe")) {
+            
+            Object mensajeError = respuesta.get("etiqueta");
+            if (mensajeError != null) {
+                lblErrorCorreo.setText(mensajeError.toString());
+            } else {
+                lblErrorCorreo.setText("El correo ya está registrado por otro usuario.");
+            }
             return false;
         }
         return true;

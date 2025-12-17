@@ -28,6 +28,23 @@ public class ReporteGeneralDAO {
         throw new SQLException(Utilidades.ERROR_BD);
     }
     
+    public static ResultSet obtenerReportesJefeCarrera(Connection conexionBD, int idProgramaEducativo) throws SQLException {
+        if (conexionBD != null) {
+            String consulta = "SELECT rg.*, st.numeroSesion, pe.nombre AS nombrePrograma, " +
+                              "CONCAT(u.nombre, ' ', u.apellidoPaterno, ' ', u.apellidoMaterno) AS nombreCoordinador " +
+                              "FROM reporte_general rg " +
+                              "INNER JOIN sesion_tutoria st ON rg.idSesion = st.idSesion " +
+                              "INNER JOIN programa_educativo pe ON rg.idProgramaEducativo = pe.idProgramaEducativo " +
+                              "INNER JOIN usuario u ON rg.idCoordinador = u.idUsuario " +
+                              "WHERE rg.idProgramaEducativo = ? AND rg.estatus IN ('ENVIADO', 'REVISADO')";
+            
+            PreparedStatement sentencia = conexionBD.prepareStatement(consulta);
+            sentencia.setInt(1, idProgramaEducativo);
+            return sentencia.executeQuery();
+        }
+        throw new SQLException(Utilidades.ERROR_BD);
+    }
+    
     public static void guardarSeleccionProblematicas(Connection conexionBD, int idReporteGeneral, ObservableList<ProblematicaAcademica> problematicas) throws SQLException {
         if (conexionBD != null) {
             String delete = "DELETE FROM problematica_seleccionada WHERE idReporteGeneral = ?";

@@ -256,8 +256,8 @@ public class ReporteGeneralImpl {
     public static HashMap<String, Object> obtenerReportesEnviadosPorPrograma(int idProgramaEducativo) {
         HashMap<String, Object> respuesta = new LinkedHashMap<>();
         try {
-            // Buscamos solo los ENVIADO (Opcionalmente REVISADO también si se requiere historial)
-            ResultSet resultado = ReporteGeneralDAO.obtenerReportesPorProgramaYEstado(ConexionBD.abrirConexion(), idProgramaEducativo, "ENVIADO");
+            ResultSet resultado = ReporteGeneralDAO.obtenerReportesJefeCarrera(ConexionBD.abrirConexion(), idProgramaEducativo);
+            
             ArrayList<ReporteGeneral> reportes = new ArrayList<>();
             
             while (resultado.next()) {
@@ -273,7 +273,7 @@ public class ReporteGeneralImpl {
                 reporte.setTotalAsistentes(resultado.getInt("totalAsistentes"));
                 reporte.setTotalEnRiesgo(resultado.getInt("totalEnRiesgo"));
                 reporte.setEstatus(resultado.getString("estatus"));
-                reporte.setNombreCoordinador(resultado.getString("nombreCoordinador")); // Recuperamos el autor
+                reporte.setNombreCoordinador(resultado.getString("nombreCoordinador"));
                 
                 reportes.add(reporte);
             }
@@ -287,5 +287,4 @@ public class ReporteGeneralImpl {
         }
         return respuesta;
     }
-
 }

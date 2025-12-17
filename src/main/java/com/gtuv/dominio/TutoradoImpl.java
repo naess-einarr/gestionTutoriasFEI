@@ -231,7 +231,7 @@ public class TutoradoImpl {
                 tutorado.setNombre(resultado.getString("nombre"));
                 tutorado.setApellidoPaterno(resultado.getString("apellidoPaterno"));
                 tutorado.setApellidoMaterno(resultado.getString("apellidoMaterno"));
-                tutorado.setNombreSemestre(resultado.getString("nombreSemestre")); // Importante para la tabla
+                tutorado.setNombreSemestre(resultado.getString("nombreSemestre"));
                 tutorados.add(tutorado);
             }
             

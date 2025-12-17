@@ -26,7 +26,7 @@ public class ResponderReporteGeneralController implements Initializable {
     @FXML
     private Label lblCaracteresMaximos;
     @FXML
-    private TextField textTutor;
+    private TextField textAutor;
     
     private ReporteGeneral reporteSeleccionado;
     private static final int LIMITE_OBSERVACIONES = 300;
@@ -47,11 +47,11 @@ public class ResponderReporteGeneralController implements Initializable {
     private void cargarDatosReporte(){
         if(reporteSeleccionado != null){
             if(reporteSeleccionado.getNombreCoordinador() != null) {
-                textTutor.setText(reporteSeleccionado.getNombreCoordinador());
+                textAutor.setText(reporteSeleccionado.getNombreCoordinador());
             } else {
-                textTutor.setText("Coordinador (ID: " + reporteSeleccionado.getIdCoordinador() + ")");
+                textAutor.setText("Coordinador (ID: " + reporteSeleccionado.getIdCoordinador() + ")");
             }
-            textTutor.setEditable(false);
+            textAutor.setEditable(false);
         }
     }
 

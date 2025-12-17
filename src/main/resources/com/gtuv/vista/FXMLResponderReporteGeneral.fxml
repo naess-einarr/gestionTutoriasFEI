@@ -75,7 +75,7 @@
                   <Font name="Segoe UI Bold" size="13.0" />
                </font>
             </Label>
-            <TextField fx:id="textTutor" editable="false" maxWidth="270.0" prefHeight="35.0" prefWidth="270.0" style="-fx-background-color: white; -fx-border-color: black;" styleClass="campo-texto" stylesheets="@../recurso/estilos.css" GridPane.rowIndex="1" />
+            <TextField fx:id="textAutor" editable="false" maxWidth="270.0" prefHeight="35.0" prefWidth="270.0" style="-fx-background-color: white; -fx-border-color: black;" styleClass="campo-texto" stylesheets="@../recurso/estilos.css" GridPane.rowIndex="1" />
          </children>
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" maxWidth="392.0" minWidth="10.0" prefWidth="386.0" />

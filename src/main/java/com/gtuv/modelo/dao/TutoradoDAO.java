@@ -26,7 +26,7 @@ public class TutoradoDAO {
             
             return sentencia.executeUpdate();
         }
-        throw new SQLException();
+        throw new SQLException(Utilidades.ERROR_BD);
     }
 
     public static int editar(Connection conexionBD, Tutorado tutorado) throws SQLException {
@@ -116,10 +116,17 @@ public class TutoradoDAO {
     
     public static ResultSet obtenerTutoradosEnRiesgoPorPrograma(Connection conexionBD, int idProgramaEducativo) throws SQLException {
         if (conexionBD != null) {
-            String consulta = "SELECT t.*, s.nombre AS nombreSemestre " +
+            String consulta = "SELECT DISTINCT t.*, s.nombre AS nombreSemestre " +
                               "FROM tutorado t " +
                               "INNER JOIN semestre s ON t.idSemestre = s.idSemestre " +
-                              "WHERE t.idProgramaEducativo = ? AND t.enRiesgo = 1 AND t.activo = 1";
+                              "INNER JOIN asistencia a ON t.idTutorado = a.idTutorado " +
+                              "INNER JOIN reporte_tutoria rt ON a.idReporteTutoria = rt.idReporteTutoria " +
+                              "INNER JOIN reporte_general rg ON rt.idSesion = rg.idSesion AND rt.idProgramaEducativo = rg.idProgramaEducativo " +
+                              "WHERE t.idProgramaEducativo = ? " +
+                              "AND a.enRiesgo = 1 " +
+                              "AND t.activo = 1 " +
+                              "AND rg.estatus IN ('ENVIADO', 'REVISADO')";
+            
             PreparedStatement sentencia = conexionBD.prepareStatement(consulta);
             sentencia.setInt(1, idProgramaEducativo);
             return sentencia.executeQuery();
